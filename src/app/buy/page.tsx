@@ -307,12 +307,12 @@ export default function BuyPage() {
             </div>
 
               <div className="text-center mt-8">
-                <div className="inline-flex items-center px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <span className="mr-2 text-yellow-600">⚠️</span>
-                  <p className="text-sm text-yellow-800">
-                    <strong>Limited Period Offer</strong> • Terms & Conditions Applied • GST 18% Extra
+                <div className="inline-flex items-center px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg shadow-sm">
+                  <span className="mr-2 text-blue-600">ℹ️</span>
+                  <p className="text-sm font-medium text-blue-800">
+                    <strong>Important:</strong> Only Applicable for Version 9.0 and above • GST 18% Extra • Terms & Conditions Applied
                   </p>
-              </div>
+                </div>
               </div>
               </div>
           )}
@@ -431,7 +431,12 @@ export default function BuyPage() {
               </div>
 
               <div className="text-center mt-6">
-                <p className="text-xs text-gray-500">*GST 18% extra</p>
+                <div className="inline-flex items-center px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg shadow-sm">
+                  <span className="mr-2 text-blue-600">ℹ️</span>
+                  <p className="text-sm font-medium text-blue-800">
+                    <strong>Important:</strong> Only Applicable for Version 9.0 and above • GST 18% Extra • Terms & Conditions Applied
+                  </p>
+                </div>
               </div>
             </div>
           )}
@@ -546,7 +551,16 @@ export default function BuyPage() {
                   );
                 })}
                   </div>
+                  
+                  <div className="text-center mt-6">
+                    <div className="inline-flex items-center px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg shadow-sm">
+                      <span className="mr-2 text-blue-600">ℹ️</span>
+                      <p className="text-sm font-medium text-blue-800">
+                        <strong>Important:</strong> Only Applicable for Version 9.0 and above • GST 18% Extra • Terms & Conditions Applied
+                      </p>
+                    </div>
                   </div>
+                </div>
           )}
 
           {/* Software Version 9.0 Copy Section */}
