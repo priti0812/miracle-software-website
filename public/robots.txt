@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://adityatechnology.com/sitemap.xml
+
+# Disallow admin areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Allow important pages
+Allow: /about
+Allow: /contact
+Allow: /miracle-billing-software
+Allow: /miracle-cloud-erp
+Allow: /miracle-industry-software
+Allow: /miracle-lite-software
+Allow: /miracle-standard-software
+Allow: /miracle9
+Allow: /faqs
+Allow: /brochure
+
+# Crawl delay (optional)
+Crawl-delay: 1

@@ -1,0 +1,2792 @@
+@import "tailwindcss";
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  padding-top: 140px; /* Account for contact bar (48px) + main nav (96px) */
+}
+
+/* Responsive padding for mobile */
+@media (max-width: 640px) {
+  body {
+    padding-top: 120px; /* Smaller padding for mobile */
+  }
+}
+
+/* Form input styling */
+input, textarea, select {
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: all 0.2s ease-in-out;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Smooth scrolling with performance optimization */
+html {
+  scroll-behavior: smooth;
+  will-change: scroll-position;
+}
+
+/* Hide scrollbar completely */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+::-webkit-scrollbar-track {
+  display: none !important;
+}
+
+::-webkit-scrollbar-thumb {
+  display: none !important;
+}
+
+::-webkit-scrollbar-corner {
+  display: none !important;
+}
+
+/* Ensure no scrollbar on html and body */
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar on all elements */
+*::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Hero Section Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Blob Animation */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes text-shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes typing {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-left {
+  animation: fade-in-left 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-right {
+  animation: fade-in-right 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-up {
+  animation: slide-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 3s ease infinite;
+}
+
+.animate-text-shine {
+  background-size: 200% auto;
+  animation: text-shine 2s linear infinite;
+}
+
+.animate-typing {
+  animation: typing 1.5s ease-out 1s forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Delay Classes */
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
+.delay-800 {
+  animation-delay: 0.8s;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.delay-1200 {
+  animation-delay: 1.2s;
+}
+
+.delay-1400 {
+  animation-delay: 1.4s;
+}
+
+.delay-1600 {
+  animation-delay: 1.6s;
+}
+
+.delay-1800 {
+  animation-delay: 1.8s;
+}
+
+.delay-2000 {
+  animation-delay: 2s;
+}
+
+.delay-2200 {
+  animation-delay: 2.2s;
+}
+
+/* Animate Delay Classes */
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animate-delay-800 {
+  animation-delay: 0.8s;
+}
+
+.animate-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animate-delay-1200 {
+  animation-delay: 1.2s;
+}
+
+.animate-delay-1400 {
+  animation-delay: 1.4s;
+}
+
+.animate-delay-1600 {
+  animation-delay: 1.6s;
+}
+
+.animate-delay-1800 {
+  animation-delay: 1.8s;
+}
+
+.animate-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animate-delay-2200 {
+  animation-delay: 2.2s;
+}
+
+/* Hero Background Image Optimization */
+.hero-background-image {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+  object-fit: cover;
+  object-position: center 20%;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero Section Responsive Adjustments */
+@media (max-width: 640px) {
+  .hero-background-image {
+    object-fit: cover;
+    object-position: center 15%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-background-image {
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
+
+/* Custom Scale Classes for Smooth Hover Effects */
+.scale-102 {
+  transform: scale(1.02);
+}
+
+.scale-103 {
+  transform: scale(1.03);
+}
+
+.scale-104 {
+  transform: scale(1.04);
+}
+
+.scale-105 {
+  transform: scale(1.05);
+}
+
+/* Smooth Transition Utilities */
+.transition-smooth {
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-extra-smooth {
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Blog Section Animations */
+@keyframes blog-card-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blog-shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.animate-blog-float {
+  animation: blog-card-float 6s ease-in-out infinite;
+}
+
+.animate-blog-shimmer {
+  animation: blog-shimmer 2s ease-in-out infinite;
+}
+
+/* Blog Card Stagger Animation */
+.blog-card:nth-child(1) { animation-delay: 0s; }
+.blog-card:nth-child(2) { animation-delay: 0.1s; }
+.blog-card:nth-child(3) { animation-delay: 0.2s; }
+.blog-card:nth-child(4) { animation-delay: 0.3s; }
+.blog-card:nth-child(5) { animation-delay: 0.4s; }
+.blog-card:nth-child(6) { animation-delay: 0.5s; }
+
+/* 3D Flip Animation Classes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
+
+/* Flip Animation Keyframes */
+@keyframes flip-in {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes flip-out {
+  0% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+.animate-flip-in {
+  animation: flip-in 0.7s ease-out forwards;
+}
+
+.animate-flip-out {
+  animation: flip-out 0.7s ease-out forwards;
+}
+
+/* Counter Animation Styles */
+.counter {
+  display: inline-block;
+  transition: all 0.3s ease-out;
+  position: relative;
+}
+
+.counter.animating {
+  animation: counterPulse 0.5s ease-out;
+}
+
+@keyframes counterPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.counter-blue {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.counter-green {
+  background: linear-gradient(135deg, #10b981, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.counter-purple {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.counter.completed {
+  animation: counterComplete 0.8s ease-out;
+}
+
+@keyframes counterComplete {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1.1); }
+  75% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Enhanced hover effects for statistics cards */
+.statistics-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.statistics-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.statistics-card:hover::before {
+  left: 100%;
+}
+
+/* Custom animations for loader transitions */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+/* Enhanced loading animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-checkmark {
+  animation: checkmark 0.6s ease-out forwards;
+}
+
+/* Door Opening Animations */
+@keyframes slideLeft {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  100% {
+    transform: translateX(-100%) scaleX(0.8);
+  }
+}
+
+@keyframes slideRight {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.8);
+  }
+
+}
+
+.animate-slide-left {
+  animation: slideLeft 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+.animate-slide-right {
+  animation: slideRight 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+/* Content Reveal Animation */
+@keyframes contentReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-content-reveal {
+  animation: contentReveal 1s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+/* 1440px Specific Responsive Queries */
+@media screen and (min-width: 1440px) and (max-width: 1440px) {
+  /* Hero Section 1440px Optimizations */
+  .hero-badge {
+    font-size: 0.875rem !important;
+    padding: 0.625rem 1.25rem !important;
+  }
+  
+  .hero-badge-icon {
+    width: 0.625rem !important;
+    height: 0.625rem !important;
+  }
+  
+  .hero-title {
+    font-size: 3rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 2rem !important;
+  }
+  
+  .hero-tagline {
+    font-size: 1.75rem !important;
+  }
+  
+  .hero-description {
+    font-size: 1.25rem !important;
+    max-width: 60rem !important;
+  }
+  
+  .hero-cta-button {
+    padding: 0.875rem 1.75rem !important;
+    font-size: 1rem !important;
+  }
+  
+  .hero-features {
+    margin-top: 2.5rem !important;
+    gap: 1.25rem !important;
+  }
+  
+  .hero-feature-card {
+    padding: 1.25rem !important;
+  }
+  
+  .hero-feature-icon {
+    font-size: 1.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .hero-feature-title {
+    font-size: 1rem !important;
+  }
+  
+  .hero-feature-desc {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Features Section 1440px Optimizations */
+  .features-title {
+    font-size: 2.75rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  
+  .features-description {
+    font-size: 1.375rem !important;
+    max-width: 60rem !important;
+  }
+  
+  .features-grid {
+    gap: 1rem !important;
+  }
+  
+  .feature-card {
+    padding: 1.125rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .feature-icon {
+    font-size: 1.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .feature-card-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .feature-card-description {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Why Choose Section 1440px Optimizations */
+  .benefits-header {
+    margin-bottom: 3rem !important;
+  }
+  
+  .benefits-badge {
+    font-size: 0.875rem !important;
+    padding: 0.625rem 1.25rem !important;
+  }
+  
+  .benefits-badge-icon {
+    width: 0.625rem !important;
+    height: 0.625rem !important;
+  }
+  
+  .benefits-title {
+    font-size: 2.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .benefits-subtitle {
+    font-size: 1.375rem !important;
+  }
+  
+  .benefits-description {
+    font-size: 1.25rem !important;
+    max-width: 60rem !important;
+  }
+  
+  .benefits-grid {
+    gap: 1rem !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .benefit-card {
+    padding: 1.125rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .benefit-icon {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+    font-size: 1.5rem !important;
+    margin-bottom: 0.875rem !important;
+  }
+  
+  .benefit-title {
+    font-size: 1.125rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .benefit-subtitle {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .benefit-description {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .benefit-features {
+    gap: 0.375rem !important;
+  }
+  
+  .benefit-feature-bullet {
+    width: 0.375rem !important;
+    height: 0.375rem !important;
+  }
+  
+  .benefit-feature-text {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Stats Section 1440px Optimizations */
+  .stats-grid {
+    gap: 0.75rem !important;
+    margin-top: 2.5rem !important;
+  }
+  
+  .stat-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    font-size: 1.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.375rem !important;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem !important;
+  }
+  
+  /* CTA Section 1440px Optimizations */
+  .cta-badge {
+    font-size: 0.75rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+  
+  .cta-title {
+    font-size: 2.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .cta-description {
+    font-size: 1.125rem !important;
+    max-width: 60rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .cta-features {
+    font-size: 0.75rem !important;
+    gap: 0.75rem !important;
+  }
+}
+
+/* 1024px Navigation Bar Responsive Query */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  /* Navigation Logo Section 1024px Optimizations */
+  .nav-logo-section {
+    margin-left: -0.5rem !important;
+  }
+  
+  .nav-logo {
+    height: 3.5rem !important;
+    max-width: 140px !important;
+  }
+  
+  .nav-divider {
+    height: 3.5rem !important;
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+  
+  .nav-miracle-logo {
+    height: 2.5rem !important;
+    max-width: 100px !important;
+  }
+  
+  /* Contact Bar 1024px Optimizations */
+  .contact-bar {
+    height: 2.5rem !important;
+  }
+  
+  .contact-email,
+  .contact-phone {
+    font-size: 0.625rem !important;
+  }
+  
+  .contact-icon {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+  
+  .social-icon {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+  
+  /* Mobile Menu Button 1024px Optimizations */
+  .mobile-menu-button {
+    padding: 0.75rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .mobile-menu-button svg {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+  
+  /* Mobile Navigation Buy Button 1024px Optimizations */
+  .mobile-nav-buy-button {
+    padding: 0.625rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-nav-buy-button:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .mobile-nav-buy-button svg {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-nav-buy-button:hover svg:first-child {
+    transform: scale(1.2) !important;
+  }
+  
+  .mobile-nav-buy-button:hover svg:last-child {
+    transform: translateX(2px) !important;
+  }
+  
+  /* Mobile Menu Overlay 1024px Optimizations */
+  .mobile-menu-overlay {
+    z-index: 9999 !important;
+    position: fixed !important;
+    top: 3rem !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+  }
+  
+  .mobile-menu-overlay .bg-black\/40 {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+  }
+  
+  .mobile-menu-overlay .backdrop-blur-md {
+    backdrop-filter: blur(16px) !important;
+  }
+  
+  /* Mobile Menu Container 1024px Optimizations */
+  .mobile-menu-container {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(24px) !important;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.6) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3) !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 10000 !important;
+  }
+  
+  .mobile-menu-container .px-6 {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  
+  .mobile-menu-container .py-8 {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  
+  .mobile-menu-container .space-y-4 > * + * {
+    margin-top: 1.5rem !important;
+  }
+  
+  /* Ensure menu is visible when open */
+  .mobile-menu-overlay[style*="opacity: 1"] {
+    display: block !important;
+    visibility: visible !important;
+  }
+  
+  .mobile-menu-container[style*="opacity: 1"] {
+    display: block !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+  }
+  
+  /* Mobile Menu Links 1024px Optimizations */
+  .mobile-menu-link {
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    color: #4b5563 !important;
+    padding: 1rem 1.5rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-menu-link:hover {
+    color: #111827 !important;
+    transform: scale(1.02) translateX(0.5rem) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Mobile Menu Buy Button 1024px Optimizations */
+  .mobile-menu-buy-button {
+    padding: 1.25rem 2rem !important;
+    font-size: 1.125rem !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .mobile-menu-buy-button:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .mobile-menu-buy-button svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+  }
+  
+  /* Mobile Menu Buy Button Container 1024px Optimizations */
+  .mobile-menu-buy-button-container {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(24px) !important;
+    border-top: 1px solid rgba(229, 231, 235, 0.6) !important;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.1) !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 10001 !important;
+    padding: 1.5rem !important;
+  }
+  
+  /* Mobile Menu Close Button 1024px Optimizations */
+  .mobile-menu-close-button {
+    padding: 0.5rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+  }
+  
+  .mobile-menu-close-button:hover {
+    background: linear-gradient(to right, #fef2f2, #fce7f3) !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2) !important;
+  }
+  
+  .mobile-menu-close-button svg {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-menu-close-button:hover svg {
+    transform: rotate(90deg) !important;
+  }
+  
+  /* Miracle Billing Software 1024px Responsive Optimizations */
+  .billing-hero-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .billing-hero-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .billing-hero-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .billing-features-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .billing-features-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .billing-feature-card-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .billing-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .billing-cta-description {
+    font-size: 1rem !important;
+    max-width: 45rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Miracle Lite Software 1024px Responsive Optimizations */
+  .lite-hero-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .lite-hero-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .lite-hero-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .lite-features-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .lite-features-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .lite-feature-card-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .lite-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .lite-cta-description {
+    font-size: 1rem !important;
+    max-width: 45rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Miracle Standard Software 1024px Responsive Optimizations */
+  .standard-hero-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .standard-hero-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .standard-hero-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .standard-features-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .standard-features-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .standard-feature-card-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .standard-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .standard-cta-description {
+    font-size: 1rem !important;
+    max-width: 45rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Miracle Industry Software 1024px Responsive Optimizations */
+  .industry-hero-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .industry-hero-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .industry-hero-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .industry-features-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .industry-features-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .industry-feature-card-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .industry-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .industry-cta-description {
+    font-size: 1rem !important;
+    max-width: 45rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Miracle Cloud ERP 1024px Responsive Optimizations */
+  .erp-hero-title {
+    font-size: 3rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .erp-hero-subtitle {
+    font-size: 1.5rem !important;
+  }
+  
+  .erp-hero-tagline {
+    font-size: 1.25rem !important;
+  }
+  
+  .erp-hero-description {
+    font-size: 1.125rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .erp-features-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .erp-features-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .erp-feature-card-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .erp-benefits-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .erp-benefits-subtitle {
+    font-size: 0.875rem !important;
+  }
+  
+  .erp-benefits-description {
+    font-size: 0.75rem !important;
+    max-width: 45rem !important;
+  }
+  
+  .erp-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .erp-cta-description {
+    font-size: 1rem !important;
+    max-width: 45rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Stats Section 1024px Optimizations */
+  .erp-stats-grid {
+    gap: 1rem !important;
+    margin-top: 1.5rem !important;
+  }
+  
+  .erp-stat-icon {
+    width: 4rem !important;
+    height: 4rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 1rem !important;
+  }
+  
+  .erp-stat-icon-text {
+    font-size: 1.5rem !important;
+  }
+  
+  .erp-stat-number {
+    font-size: 2rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .erp-stat-label {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Box Size Optimizations for 1024px */
+  .hero-badge,
+  .cta-badge,
+  .benefits-badge {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+  }
+  
+  .hero-feature-card,
+  .feature-card,
+  .benefit-card {
+    padding: 1.25rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .hero-cta-button,
+  .cta-button {
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+  }
+  
+  .hero-features,
+  .features-grid,
+  .benefits-grid {
+    gap: 1.5rem !important;
+  }
+  
+  .hero-feature-icon,
+  .feature-icon,
+  .benefit-icon {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .hero-feature-desc,
+  .feature-card-description,
+  .benefit-description {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Mobile Menu Dropdown 1024px Optimizations */
+  .mobile-menu-dropdown-header {
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+  }
+  
+  .mobile-menu-dropdown-header:hover {
+    background: linear-gradient(to right, #f3f4f6, #e5e7eb) !important;
+    transform: scale(1.02) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .mobile-menu-dropdown-header svg {
+    width: 1rem !important;
+    height: 1rem !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-menu-dropdown-header svg.rotate-180 {
+    transform: rotate(180deg) !important;
+  }
+  
+  .mobile-menu-dropdown-content {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-menu-dropdown-content .space-y-2 > * + * {
+    margin-top: 0.5rem !important;
+  }
+  
+  .mobile-menu-dropdown-content .pl-6 {
+    padding-left: 1.5rem !important;
+  }
+  
+  .mobile-menu-dropdown-content .mobile-menu-link {
+    font-size: 1rem !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .mobile-menu-dropdown-content .mobile-menu-link:hover {
+    transform: scale(1.02) translateX(0.75rem) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Miracle9 Hero Section 1024px Background Optimizations */
+  .hero-background-image {
+    object-position: center 25% !important;
+    transform: scale(0.9) !important;
+  }
+  
+  /* Miracle9 Hero Section 1024px Optimizations */
+  .miracle9-hero-section {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    min-height: 100vh !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  
+  .miracle9-hero-section::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: transparent !important;
+    z-index: 1 !important;
+  }
+  
+  /* Add blur background overlay for 1024px */
+  .miracle9-hero-section .bg-gradient-to-r.from-black\/70.via-black\/60.to-black\/50 {
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+  
+  .miracle9-hero-section .bg-gradient-to-b.from-transparent.via-black\/20.to-black\/40 {
+    background: rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  
+  /* Additional blur overlay for better effect */
+  .miracle9-hero-section::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+  }
+  
+  /* Hide floating blue/purple elements */
+  .miracle9-hero-section .bg-gradient-to-r.from-blue-500\/30.to-purple-500\/30,
+  .miracle9-hero-section .bg-gradient-to-r.from-indigo-500\/30.to-pink-500\/30,
+  .miracle9-hero-section .bg-gradient-to-r.from-purple-500\/30.to-blue-500\/30,
+  .miracle9-hero-section .bg-gradient-to-r.from-cyan-500\/30.to-blue-500\/30,
+  .miracle9-hero-section .bg-gradient-to-r.from-pink-500\/30.to-purple-500\/30 {
+    display: none !important;
+  }
+  
+  .miracle9-hero-content {
+    position: relative !important;
+    z-index: 10 !important;
+    padding: 2rem 1rem !important;
+  }
+  
+  .miracle9-hero-background {
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    transform: scale(0.85) !important;
+  }
+  
+  .miracle9-hero-badge {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .miracle9-hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+    text-align: center !important;
+  }
+  
+  .miracle9-hero-main {
+    font-size: 2.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .miracle9-hero-subtitle {
+    font-size: 1.25rem !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+  }
+  
+  .miracle9-hero-description {
+    font-size: 1rem !important;
+    max-width: 40rem !important;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+  }
+  
+  .miracle9-hero-cta {
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+    justify-content: center !important;
+  }
+  
+  .miracle9-hero-cta-button {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .miracle9-hero-cta-button:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .miracle9-hero-trust {
+    margin-top: 1.5rem !important;
+    gap: 1.5rem !important;
+    justify-content: center !important;
+  }
+  
+  .miracle9-hero-trust-item {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 0.375rem 0.75rem !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 0.5rem !important;
+    backdrop-blur: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.3s ease !important;
+  }
+  
+  .miracle9-hero-trust-item:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  /* Miracle9 Download Section 1024px Optimizations */
+  .miracle9-download-grid {
+    gap: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .miracle9-download-card {
+    padding: 1.5rem !important;
+    border-radius: 1rem !important;
+  }
+  
+  .miracle9-download-icon {
+    width: 4rem !important;
+    height: 4rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 1rem !important;
+  }
+  
+  .miracle9-download-icon-text {
+    font-size: 1.5rem !important;
+  }
+  
+  .miracle9-download-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .miracle9-download-info {
+    padding: 0.75rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .miracle9-download-details {
+    gap: 0.5rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .miracle9-download-button {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  /* Brochure Page 1024px Responsive Optimizations */
+  /* Hero Section 1024px Optimizations */
+  .brochure-hero-badge {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .brochure-hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .brochure-hero-main {
+    font-size: 2.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .brochure-hero-subtitle {
+    font-size: 1.25rem !important;
+    font-weight: 400 !important;
+  }
+  
+  .brochure-hero-description {
+    font-size: 1rem !important;
+    max-width: 40rem !important;
+    margin-bottom: 1rem !important;
+    line-height: 1.5 !important;
+  }
+  
+  .brochure-hero-benefits {
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .brochure-hero-benefit {
+    padding: 0.75rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .brochure-hero-benefit-icon {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-hero-benefit-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-hero-benefit-desc {
+    font-size: 0.75rem !important;
+  }
+  
+  .brochure-download-grid {
+    gap: 1rem !important;
+  }
+  
+  .brochure-download-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .brochure-download-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-bottom: 0.75rem !important;
+    border-radius: 0.5rem !important;
+  }
+  
+  .brochure-download-icon-text {
+    font-size: 1rem !important;
+  }
+  
+  .brochure-download-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-download-desc {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .brochure-download-button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Contact Page 1024px Responsive Optimizations */
+  .contact-form-section {
+    padding: 2rem 0 !important;
+  }
+  
+  .contact-form-container {
+    max-width: 48rem !important;
+  }
+  
+  .contact-form-title {
+    font-size: 1.125rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .contact-form {
+    gap: 1rem !important;
+  }
+  
+  .contact-form-grid {
+    gap: 1rem !important;
+  }
+  
+  .contact-form-field {
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .contact-form-label {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .contact-form-input,
+  .contact-form-textarea {
+    padding: 0.75rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.5rem !important;
+  }
+  
+  .contact-form-textarea {
+    min-height: 6rem !important;
+  }
+  
+  .contact-form-error {
+    font-size: 0.75rem !important;
+    margin-top: 0.25rem !important;
+  }
+  
+  .contact-form-button {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.5rem !important;
+  }
+}
+
+/* 425px Mobile Responsive Query Optimizations */
+@media screen and (max-width: 425px) {
+  /* Navigation 425px Optimizations */
+  .nav-logo-section {
+    margin-left: -0.5rem !important;
+  }
+  
+  .nav-logo {
+    height: 2.5rem !important;
+    max-width: 100px !important;
+    min-height: 2.5rem !important;
+    max-height: 2.5rem !important;
+  }
+  
+  .nav-divider {
+    height: 2.5rem !important;
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+  }
+  
+  .nav-miracle-logo {
+    height: 2rem !important;
+    max-width: 80px !important;
+    min-height: 2rem !important;
+    max-height: 2rem !important;
+  }
+  
+  /* Contact Bar 425px Optimizations */
+  .contact-bar {
+    height: 1.75rem !important;
+  }
+  
+  .contact-email,
+  .contact-phone {
+    font-size: 0.5rem !important;
+  }
+  
+  .contact-icon {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+  }
+  
+  .social-icon {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+  }
+  
+  /* Navigation Links 425px Optimizations */
+  .nav-link {
+    padding: 0.375rem 0.5rem !important;
+    font-size: 0.625rem !important;
+  }
+  
+  /* Buy Now Button 425px Optimizations */
+  .nav-buy-button-link {
+    padding: 0.375rem 0.75rem !important;
+    font-size: 0.625rem !important;
+  }
+  
+  /* Hero Sections 425px Optimizations */
+  .hero-title {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+  
+  .hero-description {
+    font-size: 0.875rem !important;
+    max-width: 100% !important;
+  }
+  
+  .hero-badge {
+    padding: 0.375rem 0.75rem !important;
+    font-size: 0.625rem !important;
+  }
+  
+  .hero-features {
+    gap: 0.75rem !important;
+  }
+  
+  .hero-feature-card {
+    padding: 0.75rem !important;
+    border-radius: 0.5rem !important;
+  }
+  
+  .hero-feature-icon {
+    font-size: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .hero-feature-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.375rem !important;
+  }
+  
+  .hero-feature-desc {
+    font-size: 0.625rem !important;
+  }
+  
+  /* Features Sections 425px Optimizations */
+  .features-title {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  .features-subtitle {
+    font-size: 0.875rem !important;
+    max-width: 100% !important;
+  }
+  
+  .feature-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .feature-icon {
+    font-size: 2rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .feature-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .feature-desc {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Mobile Menu Button 425px Optimizations */
+  .mobile-menu-button {
+    padding: 0.5rem !important;
+    border-radius: 0.5rem !important;
+  }
+  
+  .mobile-menu-button svg {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  
+  /* Mobile Navigation Buy Button 425px Optimizations */
+  .mobile-nav-buy-button {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    border-radius: 0.375rem !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .mobile-nav-buy-button:hover {
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .mobile-nav-buy-button svg {
+    width: 0.75rem !important;
+    height: 0.75rem !important;
+  }
+  
+  /* Page Logo 425px Optimizations */
+  .page-logo-container {
+    padding: 0.5rem !important;
+  }
+  
+  .page-logo {
+    height: 3rem !important;
+    max-width: 140px !important;
+    min-height: 3rem !important;
+    max-height: 3rem !important;
+  }
+  
+  .page-logo-divider {
+    height: 3rem !important;
+    margin: 0 0.5rem !important;
+  }
+  
+  .page-miracle-logo {
+    height: 2.5rem !important;
+    max-width: 120px !important;
+    min-height: 2.5rem !important;
+    max-height: 2.5rem !important;
+  }
+  
+  /* Force override Tailwind classes for 425px */
+  @media screen and (max-width: 425px) {
+    .nav-logo.h-6,
+    .nav-logo.sm\:h-14,
+    .nav-logo.md\:h-18,
+    .nav-logo.lg\:h-20,
+    .nav-logo.xl\:h-22 {
+      height: 2.5rem !important;
+      min-height: 2.5rem !important;
+      max-height: 2.5rem !important;
+    }
+    
+    .nav-miracle-logo.h-6,
+    .nav-miracle-logo.sm\:h-12,
+    .nav-miracle-logo.md\:h-16,
+    .nav-miracle-logo.lg\:h-16,
+    .nav-miracle-logo.xl\:h-18 {
+      height: 2rem !important;
+      min-height: 2rem !important;
+      max-height: 2rem !important;
+    }
+    
+    .page-logo.h-16 {
+      height: 3rem !important;
+      min-height: 3rem !important;
+      max-height: 3rem !important;
+    }
+    
+    .page-miracle-logo.h-16 {
+      height: 2.5rem !important;
+      min-height: 2.5rem !important;
+      max-height: 2.5rem !important;
+    }
+    
+    /* Override inline styles for 425px */
+    .nav-logo[style*="maxHeight"],
+    .nav-logo[style*="minHeight"] {
+      max-height: 2.5rem !important;
+      min-height: 2.5rem !important;
+      height: 2.5rem !important;
+    }
+    
+    .nav-miracle-logo[style*="maxHeight"],
+    .nav-miracle-logo[style*="minHeight"] {
+      max-height: 2rem !important;
+      min-height: 2rem !important;
+      height: 2rem !important;
+    }
+    
+    .page-logo[style*="maxHeight"],
+    .page-logo[style*="minHeight"] {
+      max-height: 3rem !important;
+      min-height: 3rem !important;
+      height: 3rem !important;
+    }
+    
+    .page-miracle-logo[style*="maxHeight"],
+    .page-miracle-logo[style*="minHeight"] {
+      max-height: 2.5rem !important;
+      min-height: 2.5rem !important;
+      height: 2.5rem !important;
+    }
+  }
+}
+
+/* 768px Responsive Query Optimizations */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* Navigation 768px Optimizations */
+  .nav-logo-section {
+    margin-left: -0.25rem !important;
+  }
+  
+  .nav-logo {
+    height: 3rem !important;
+    max-width: 120px !important;
+  }
+  
+  .nav-divider {
+    height: 3rem !important;
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+  }
+  
+  .nav-miracle-logo {
+    height: 2.25rem !important;
+    max-width: 90px !important;
+  }
+  
+  /* Contact Bar 768px Optimizations */
+  .contact-bar {
+    height: 2rem !important;
+  }
+  
+  .contact-email,
+  .contact-phone {
+    font-size: 0.625rem !important;
+  }
+  
+  .contact-icon {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  
+  .social-icon {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  
+  /* Navigation Links 768px Optimizations */
+  .nav-link {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Buy Now Button 768px Optimizations */
+  .nav-buy-button-link {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Hero Sections 768px Optimizations */
+  .hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.25rem !important;
+  }
+  
+  .hero-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .hero-badge {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .hero-features {
+    gap: 1rem !important;
+  }
+  
+  .hero-feature-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .hero-feature-icon {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .hero-feature-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .hero-feature-desc {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Features Sections 768px Optimizations */
+  .features-title {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .features-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .features-grid {
+    gap: 1rem !important;
+  }
+  
+  .feature-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .feature-icon {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .feature-card-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .feature-card-description {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Benefits Sections 768px Optimizations */
+  .benefits-title {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .benefits-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .benefits-grid {
+    gap: 1rem !important;
+  }
+  
+  .benefit-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .benefit-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .benefit-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .benefit-subtitle {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .benefit-description {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  /* CTA Sections 768px Optimizations */
+  .cta-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .cta-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .cta-button {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.875rem !important;
+  }
+  
+  /* Stats Sections 768px Optimizations */
+  .stats-grid {
+    gap: 1rem !important;
+  }
+  
+  .stat-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .stat-number {
+    font-size: 1.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .stat-label {
+    font-size: 0.875rem !important;
+  }
+  
+  /* Software Pages 768px Optimizations */
+  .billing-hero-title,
+  .lite-hero-title,
+  .standard-hero-title,
+  .industry-hero-title,
+  .erp-hero-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .billing-hero-subtitle,
+  .lite-hero-subtitle,
+  .standard-hero-subtitle,
+  .industry-hero-subtitle,
+  .erp-hero-subtitle {
+    font-size: 1rem !important;
+  }
+  
+  .billing-hero-description,
+  .lite-hero-description,
+  .standard-hero-description,
+  .industry-hero-description,
+  .erp-hero-description {
+    font-size: 0.875rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .billing-features-title,
+  .lite-features-title,
+  .standard-features-title,
+  .industry-features-title,
+  .erp-features-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .billing-features-description,
+  .lite-features-description,
+  .standard-features-description,
+  .industry-features-description,
+  .erp-features-description {
+    font-size: 0.875rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .billing-feature-card-title,
+  .lite-feature-card-title,
+  .standard-feature-card-title,
+  .industry-feature-card-title,
+  .erp-feature-card-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .billing-cta-title,
+  .lite-cta-title,
+  .standard-cta-title,
+  .industry-cta-title,
+  .erp-cta-title {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .billing-cta-description,
+  .lite-cta-description,
+  .standard-cta-description,
+  .industry-cta-description,
+  .erp-cta-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Miracle9 Page 768px Optimizations */
+  .miracle9-hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  .miracle9-hero-main {
+    font-size: 2.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .miracle9-hero-subtitle {
+    font-size: 1.25rem !important;
+  }
+  
+  .miracle9-hero-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+  }
+  
+  .miracle9-download-grid {
+    gap: 1rem !important;
+  }
+  
+  .miracle9-download-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .miracle9-download-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .miracle9-download-icon-text {
+    font-size: 1.25rem !important;
+  }
+  
+  .miracle9-download-title {
+    font-size: 1.125rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .miracle9-download-info {
+    padding: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .miracle9-download-details {
+    gap: 0.5rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .miracle9-download-button {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+  
+  /* Brochure Page 768px Optimizations */
+  .brochure-hero-badge {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .brochure-hero-title {
+    font-size: 2.5rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .brochure-hero-main {
+    font-size: 2.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .brochure-hero-subtitle {
+    font-size: 1.25rem !important;
+  }
+  
+  .brochure-hero-description {
+    font-size: 1rem !important;
+    max-width: 35rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .brochure-hero-benefits {
+    gap: 1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .brochure-hero-benefit {
+    padding: 0.75rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .brochure-hero-benefit-icon {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-hero-benefit-title {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-hero-benefit-desc {
+    font-size: 0.75rem !important;
+  }
+  
+  .brochure-download-grid {
+    gap: 1rem !important;
+  }
+  
+  .brochure-download-card {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .brochure-download-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .brochure-download-icon-text {
+    font-size: 1rem !important;
+  }
+  
+  .brochure-download-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .brochure-download-desc {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .brochure-download-button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+  }
+  
+  /* Contact Page 768px Optimizations */
+  .contact-form-section {
+    padding: 2rem 0 !important;
+  }
+  
+  .contact-form-container {
+    max-width: 40rem !important;
+  }
+  
+  .contact-form-title {
+    font-size: 1.25rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .contact-form {
+    gap: 1rem !important;
+  }
+  
+  .contact-form-grid {
+    gap: 1rem !important;
+  }
+  
+  .contact-form-field {
+    margin-bottom: 0.75rem !important;
+  }
+  
+  .contact-form-label {
+    font-size: 0.875rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  .contact-form-input,
+  .contact-form-textarea {
+    padding: 0.75rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.5rem !important;
+  }
+  
+  .contact-form-textarea {
+    min-height: 6rem !important;
+  }
+  
+  .contact-form-error {
+    font-size: 0.75rem !important;
+    margin-top: 0.25rem !important;
+  }
+  
+  .contact-form-button {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 0.5rem !important;
+  }
+}
+
+/* Footer 768px Responsive Optimizations */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  footer {
+    padding: 3rem 0 !important;
+  }
+  
+  footer .max-w-7xl {
+    max-width: 48rem !important;
+  }
+  
+  footer .grid {
+    gap: 2rem !important;
+  }
+  
+  /* Footer Grid Layout 768px */
+  footer .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  
+  /* Footer Spacing 768px */
+  footer .space-y-8 {
+    gap: 1.5rem !important;
+  }
+  
+  footer .space-y-4 {
+    gap: 1rem !important;
+  }
+  
+  footer .space-y-3 {
+    gap: 0.75rem !important;
+  }
+  
+  /* Footer Logo Section 768px */
+  footer .flex.items-center.space-x-4 {
+    gap: 1rem !important;
+  }
+  
+  footer .px-4.py-3 {
+    padding: 0.75rem !important;
+  }
+  
+  footer .h-16 {
+    height: 3rem !important;
+  }
+  
+  footer .max-w-200px {
+    max-width: 120px !important;
+  }
+  
+  footer .w-px.h-16 {
+    height: 3rem !important;
+  }
+  
+  /* Footer Company Description 768px */
+  footer .text-gray-300 {
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* Footer About Us Button 768px */
+  footer .px-8.py-4 {
+    padding: 0.75rem 1.5rem !important;
+  }
+  
+  footer .font-semibold {
+    font-size: 0.875rem !important;
+  }
+  
+  footer .w-5.h-5 {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  
+  /* Footer Quick Menu 768px */
+  footer .text-lg.font-bold {
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+    white-space: nowrap !important;
+  }
+  
+  footer .space-y-3 a {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0 !important;
+  }
+  
+  /* Footer Our Products 768px */
+  footer .space-y-3 li {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0 !important;
+  }
+  
+  /* Footer Contact Info 768px */
+  footer .text-xl.font-bold {
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+    white-space: nowrap !important;
+  }
+  
+  footer .space-y-4 > div {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0 !important;
+  }
+  
+  footer .w-6.h-6 {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+  
+  /* Footer Social Links 768px */
+  footer .space-y-3 a {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0 !important;
+  }
+  
+  /* Footer Bottom Section 768px */
+  footer .py-8 {
+    padding: 1.5rem 0 !important;
+  }
+  
+  footer .text-sm {
+    font-size: 0.75rem !important;
+  }
+  
+  footer .space-x-6 {
+    gap: 1rem !important;
+  }
+  
+  footer .space-x-6 > * + * {
+    margin-left: 1rem !important;
+  }
+  
+  /* Footer Background Pattern 768px */
+  footer .bg-pattern {
+    background-size: 40px 40px !important;
+  }
+  
+  /* Footer Gradient Overlay 768px */
+  footer .bg-gradient-to-br {
+    opacity: 0.3 !important;
+  }
+}
+
+/* Performance optimizations */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+.contain-layout {
+  contain: layout;
+}
+
+.contain-paint {
+  contain: paint;
+}
+
+.contain-size {
+  contain: size;
+}
+
+.contain-style {
+  contain: style;
+}
+
+/* Optimize animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Optimize images */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Optimize text rendering */
+body {
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimize focus styles */
+*:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Optimize hover states */
+@media (hover: hover) {
+  .hover\:scale-105:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Optimize touch targets */
+@media (pointer: coarse) {
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

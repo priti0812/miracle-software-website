@@ -1,0 +1,15 @@
+{
+  "contacts": [
+    {
+      "id": 1,
+      "first_name": "priya",
+      "last_name": "patel",
+      "email": "priya@gmail.com",
+      "phone": "1234567890",
+      "message": "miracle accounting software",
+      "status": "new",
+      "created_at": "2025-08-07T07:37:58.386Z",
+      "updated_at": "2025-08-07T07:37:58.386Z"
+    }
+  ]
+}

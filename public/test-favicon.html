@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Favicon - Aditya Technologies</title>
+    
+    <!-- Force load the actual browser.webp logo as favicon -->
+    <link rel="icon" type="image/webp" href="/favicon-large.webp?v=1" sizes="192x192 512x512">
+    <link rel="icon" type="image/jpeg" href="/favicon-large.jpg?v=1" sizes="192x192 512x512">
+    <link rel="icon" type="image/webp" href="/favicon.webp?v=6">
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg?v=6">
+    <link rel="icon" type="image/webp" href="/images-optimized/browser.webp?v=9">
+    <link rel="icon" type="image/jpeg" href="/images/browser.jpg?v=8">
+    
+    <!-- Apple touch icons -->
+    <link rel="apple-touch-icon" href="/favicon-large.webp?v=1" sizes="180x180">
+    <link rel="apple-touch-icon" href="/favicon-large.jpg?v=1" sizes="180x180">
+    
+    <!-- Shortcut icon -->
+    <link rel="shortcut icon" href="/favicon-large.webp?v=1">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #00194c, #3b82f6);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .favicon-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Aditya Technologies</h1>
+    <p>Testing Actual Logo as Favicon</p>
+    
+    <div class="favicon-info">
+        <h3>Favicon Test Page</h3>
+        <p>This page is configured to use the actual browser.webp logo as favicon</p>
+        <p>Check your browser tab to see the real Aditya logo</p>
+    </div>
+    
+    <img src="/favicon-large.webp?v=1" alt="Aditya Logo (Large)" class="logo">
+    <img src="/favicon.webp?v=6" alt="Aditya Logo" class="logo">
+    <img src="/images-optimized/browser.webp?v=9" alt="Browser Logo" class="logo">
+    
+    <div class="favicon-info">
+        <h3>Instructions:</h3>
+        <p>1. Hard refresh this page (Ctrl+F5)</p>
+        <p>2. Check the browser tab favicon</p>
+        <p>3. If still showing wrong icon, clear browser cache</p>
+    </div>
+</body>
+</html>
